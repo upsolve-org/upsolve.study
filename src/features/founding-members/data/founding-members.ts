@@ -1,0 +1,108 @@
+import type { FoundingMember } from "../domain/founding-member"
+
+export const FOUNDING_MEMBERS: FoundingMember[] = [
+  {
+    id: "archie-facuno-junio",
+    slot: "01",
+    tag: "FOUNDER",
+    name: "Archie Facuno Junio",
+    initials: "AJ",
+    role: "Founder, Competitive Programming Lead",
+    track: "Competitive Programming",
+    focus:
+      "Directs collective vision, algorithmic training, ICPC preparation, and the comprog.upsolve.study curriculum.",
+    accent: "green",
+    isPlaceholder: false,
+  },
+  {
+    id: "paul-gerald-pare",
+    slot: "02",
+    tag: "CO-FOUNDER",
+    name: "Paul Gerald Pare",
+    initials: "PP",
+    role: "Co-Founder, Hackathons & Engineering Lead",
+    track: "Hackathons",
+    focus:
+      "Leads 24–48h product build sprints, engineering architecture, and core collective tools including learn.upsolve.study.",
+    accent: "red",
+    isPlaceholder: false,
+  },
+  {
+    id: "jasper-wayne-molitas-bides",
+    slot: "03",
+    tag: "TRACK LEAD",
+    name: "Jasper Wayne Molitas Bides",
+    initials: "JB",
+    role: "Pitching & Ventures Lead",
+    track: "Pitching",
+    focus:
+      "Mentors teams on problem framing, venture validation, deck storytelling, and national innovation pitches.",
+    accent: "green",
+    isPlaceholder: false,
+  },
+  {
+    id: "julio-livelo",
+    slot: "04",
+    tag: "ENGINEERING",
+    name: "Julio Livelo",
+    initials: "JL",
+    role: "Platform / Systems Engineering Lead",
+    track: "Engineering",
+    focus:
+      "Maintains core infrastructure, deployments, and systems powering learn.upsolve.study, comprog.upsolve.study, and club tooling.",
+    accent: "red",
+    isPlaceholder: false,
+  },
+  {
+    id: "pj-alcantara",
+    slot: "05",
+    tag: "PRODUCT",
+    name: "PJ Alcantara",
+    initials: "PJ",
+    role: "Product & Design Lead",
+    track: "Design",
+    focus:
+      "Shapes UI/UX for hackathon sprints, pitch decks, flagship club platforms, and the UPsolve visual identity.",
+    accent: "green",
+    isPlaceholder: false,
+  },
+  {
+    id: "prinze-rai-artienda",
+    slot: "06",
+    tag: "OPERATIONS",
+    name: "Prinze Rai Artienda",
+    initials: "PA",
+    role: "Operations & Competitions Lead",
+    track: "Operations",
+    focus:
+      "Coordinates team rosters, competition registrations, training schedules, and end-to-end sprint logistics.",
+    accent: "red",
+    isPlaceholder: false,
+  },
+  {
+    id: "kim-alog",
+    slot: "07",
+    tag: "EXTERNAL",
+    name: "Kim Alog",
+    initials: "KA",
+    role: "Partnerships & External Relations Lead",
+    track: "Partnerships",
+    focus:
+      "Builds relationships with industry sponsors, mentors, academic partners, and external competition organizers.",
+    accent: "green",
+    isPlaceholder: false,
+  },
+  {
+    id: "katrina-joyce-cueto",
+    slot: "08",
+    tag: "COMMUNITY",
+    name: "Katrina Joyce Cueto",
+    initials: "KC",
+    role: "Community & Publicity Lead",
+    track: "Community",
+    focus:
+      "Drives member onboarding, recruitment, competition dispatches, and UPsolve's community presence.",
+    accent: "red",
+    isPlaceholder: false,
+  },
+]

@@ -1,11 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { SiteFooter } from "@/core/components/layout/site-footer"
 import { SiteHeader } from "@/core/components/layout/site-header"
+import { type AppRoute, normalizePathname } from "@/core/lib/navigation"
+import { FoundingMembersPage } from "@/features/founding-members"
 import { HomePage } from "@/features/home"
 
 export type MarketingTheme = "hybrid" | "dark"
 
 export function App() {
+  const [route, setRoute] = useState<AppRoute>(() =>
+    normalizePathname(window.location.pathname),
+  )
   const [theme, setTheme] = useState<MarketingTheme>("hybrid")
   const [retuneKey, setRetuneKey] = useState(0)
   const [isScrolling, setIsScrolling] = useState(false)
@@ -21,6 +26,44 @@ export function App() {
     })
     setRetuneKey((k) => k + 1)
   }, [])
+
+  const handleNavigate = useCallback((path: string, hash?: string) => {
+    const targetRoute = normalizePathname(path)
+    const nextUrl = hash ? `${targetRoute}#${hash}` : targetRoute
+
+    if (window.location.pathname + window.location.hash !== nextUrl) {
+      window.history.pushState({}, "", nextUrl)
+    }
+
+    setRoute(targetRoute)
+
+    if (hash) {
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          document
+            .getElementById(hash)
+            ?.scrollIntoView({ behavior: "smooth", block: "start" })
+        })
+      })
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" })
+    }
+  }, [])
+
+  useEffect(() => {
+    function handlePopState() {
+      setRoute(normalizePathname(window.location.pathname))
+    }
+    window.addEventListener("popstate", handlePopState)
+    return () => window.removeEventListener("popstate", handlePopState)
+  }, [])
+
+  useEffect(() => {
+    document.title =
+      route === "/founding-members"
+        ? "Founding Members — UPsolve"
+        : "UPsolve — Build. Compete. Pitch. Solve."
+  }, [route])
 
   useEffect(() => {
     document.documentElement.setAttribute("data-marketing-theme", theme)
@@ -73,7 +116,7 @@ export function App() {
       window.removeEventListener("scroll", handleScroll)
       window.removeEventListener("pointerdown", handlePointerDown)
     }
-  }, [])
+  }, [route])
 
   return (
     <div className="hermes-web min-h-dvh w-full bg-[var(--hermes-primary)] text-[var(--hermes-white)] relative">
@@ -97,11 +140,20 @@ export function App() {
       ) : null}
 
       <div className="relative z-10 bg-[var(--hermes-primary)]">
-        <SiteHeader theme={theme} onToggleTheme={handleToggleTheme} />
-        <HomePage />
+        <SiteHeader
+          theme={theme}
+          currentRoute={route}
+          onToggleTheme={handleToggleTheme}
+          onNavigate={handleNavigate}
+        />
+        {route === "/founding-members" ? (
+          <FoundingMembersPage onNavigate={handleNavigate} />
+        ) : (
+          <HomePage />
+        )}
       </div>
 
-      <SiteFooter />
+      <SiteFooter onNavigate={handleNavigate} />
     </div>
   )
 }

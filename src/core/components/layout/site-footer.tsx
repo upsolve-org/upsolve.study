@@ -1,7 +1,24 @@
+import type { MouseEvent } from "react"
 import { ArrowUpRight } from "lucide-react"
 import { CLUB_INFO } from "@/core/constants/site"
 
-export function SiteFooter() {
+interface SiteFooterProps {
+  onNavigate: (path: string, hash?: string) => void
+}
+
+export function SiteFooter({ onNavigate }: SiteFooterProps) {
+  function handleNavClick(
+    e: MouseEvent<HTMLAnchorElement>,
+    path: string,
+    hash?: string,
+  ) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return
+    }
+    e.preventDefault()
+    onNavigate(path, hash)
+  }
+
   return (
     <>
       {/* Stage 1: Editorial Directory Footer with Hermes instant-invert [data-chip] links */}
@@ -31,22 +48,38 @@ export function SiteFooter() {
               </p>
               <ul className="flex flex-col gap-1">
                 <li>
-                  <a href="#tracks" className="hw-chip-link">
+                  <a
+                    href="/#tracks"
+                    onClick={(e) => handleNavClick(e, "/", "tracks")}
+                    className="hw-chip-link"
+                  >
                     Hackathons
                   </a>
                 </li>
                 <li>
-                  <a href="#tracks" className="hw-chip-link">
+                  <a
+                    href="/#tracks"
+                    onClick={(e) => handleNavClick(e, "/", "tracks")}
+                    className="hw-chip-link"
+                  >
                     Pitching Competitions
                   </a>
                 </li>
                 <li>
-                  <a href="#tracks" className="hw-chip-link">
+                  <a
+                    href="/#tracks"
+                    onClick={(e) => handleNavClick(e, "/", "tracks")}
+                    className="hw-chip-link"
+                  >
                     Competitive Programming
                   </a>
                 </li>
                 <li>
-                  <a href="#tracks" className="hw-chip-link">
+                  <a
+                    href="/#tracks"
+                    onClick={(e) => handleNavClick(e, "/", "tracks")}
+                    className="hw-chip-link"
+                  >
                     Capture The Flag
                   </a>
                 </li>
@@ -55,27 +88,47 @@ export function SiteFooter() {
 
             <div className="flex flex-col gap-2">
               <p className="hw-mono text-[11px] text-[var(--surface-panel-muted)] pb-1">
-                // 1st Sem 2026–2027
+                // Club Projects
               </p>
               <ul className="flex flex-col gap-1">
                 <li>
-                  <a href="#wins" className="hw-chip-link">
-                    Enactus Philippines · Top 4
+                  <a
+                    href="https://learn.upsolve.study/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hw-chip-link"
+                  >
+                    UPsolve Learn
+                    <ArrowUpRight className="size-3" />
                   </a>
                 </li>
                 <li>
-                  <a href="#wins" className="hw-chip-link">
-                    DOST Cordi Inspire · 3 Teams
+                  <a
+                    href="https://comprog.upsolve.study/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hw-chip-link"
+                  >
+                    CP Course
+                    <ArrowUpRight className="size-3" />
                   </a>
                 </li>
                 <li>
-                  <a href="#wins" className="hw-chip-link">
-                    PLDT AI in 30 Hours · Top 10
+                  <a
+                    href="/#projects"
+                    onClick={(e) => handleNavClick(e, "/", "projects")}
+                    className="hw-chip-link"
+                  >
+                    All Club Projects
                   </a>
                 </li>
                 <li>
-                  <a href="#wins" className="hw-chip-link">
-                    ASEAN AI Hackathon · Top 40
+                  <a
+                    href="/#wins"
+                    onClick={(e) => handleNavClick(e, "/", "wins")}
+                    className="hw-chip-link"
+                  >
+                    1st Sem Dispatches
                   </a>
                 </li>
               </ul>
@@ -87,8 +140,21 @@ export function SiteFooter() {
               </p>
               <ul className="flex flex-col gap-1">
                 <li>
-                  <a href="#internships" className="hw-chip-link">
-                    Member Internships
+                  <a
+                    href="/founding-members"
+                    onClick={(e) => handleNavClick(e, "/founding-members")}
+                    className="hw-chip-link"
+                  >
+                    Founding Members
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/#internships"
+                    onClick={(e) => handleNavClick(e, "/", "internships")}
+                    className="hw-chip-link"
+                  >
+                    Internships and Programs
                   </a>
                 </li>
                 <li>

@@ -4,21 +4,21 @@ export function InternshipsSection() {
   return (
     <section
       id="internships"
-      aria-label="Member Internships"
+      aria-label="Internships and Programs"
       className="scroll-mt-20 pb-20 md:pb-28"
     >
       {/* Hermes Editorial Section Heading */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b hw-dotted-rule">
         <div className="flex flex-col gap-2">
           <p className="hw-mono text-xs text-[var(--brand-red)] m-0">
-            // INDUSTRY PLACEMENTS
+            // INDUSTRY PLACEMENTS &amp; PROGRAMS
           </p>
           <h2 className="hw-gothic text-[length:var(--hw-teams-display)] font-normal leading-[0.95] text-[var(--surface-panel-ink)] m-0">
-            Member Internships
+            Internships and Programs
           </h2>
         </div>
         <span className="hw-mono text-xs text-[var(--surface-panel-muted)]">
-          [WHERE UPSOLVE BUILDERS SHIP IN PRODUCTION]
+          [WHERE UPSOLVE BUILDERS SHIP &amp; TRAIN]
         </span>
       </div>
 

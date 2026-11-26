@@ -150,7 +150,7 @@ export function HeroSection() {
               data-variant="hero-ghost"
               className="hermes-button"
             >
-              <span>Member Internships</span>
+              <span>Internships and Programs</span>
               <span aria-hidden="true" className="hermes-button-hover-border" />
             </a>
           </div>
